@@ -221,7 +221,11 @@ namespace MeteoricExpansion.BlockEntities
                 cooledRock = new AssetLocation("meteoricexpansion", rockType + "-" + rockStoneType + "-cooled");
             }
 
-            Api.World.BlockAccessor.SetBlock(Api.World.GetBlock(cooledRock).Id, Pos);
+            Block cooledBlock = Api.World.GetBlock(cooledRock);
+            if (cooledBlock != null)
+            {
+                Api.World.BlockAccessor.SetBlock(cooledBlock.Id, Pos);
+            }
             Api.World.BlockAccessor.RemoveBlockEntity(Pos);
         }
     
